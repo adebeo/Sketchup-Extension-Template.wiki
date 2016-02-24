@@ -1,0 +1,35 @@
+Welcome to the Sketchup-Extension-Template wiki!
+
+# To create a new extension
+
+## 1 - rename adebeo_extensionName.rb:
+	adebeo should be the coder name
+	extensionName should be the extension name
+
+## 2 - rename adebeo_extensionName folder
+
+## 3 - inside adebeo_extensionName/*.rb
+	rename Adebeo module
+	rename ExtensionName module
+
+## 4 - define controller and toolbar
+
+All command and toolbar are define in cmdInToolBar.json 
+If you set a isToolbar to true You must puts icons files:
+-> 64x64 pixel png file  "icon/#{NAMEOFTHEFUNCTION}_BG.png"
+-> 32x32 pixel png file  "icon/#{NAMEOFTHEFUNCTION}_SM.png"
+
+{
+    'cmd1': # Name of the function
+    {
+        'description':'description', #description of the function
+        'command':'controler', #name of the controler, the new class that will be created inside controler folder
+        'isMenu':true, if the the cmd is present inside a Menu
+        'isToolbar':true, if the the cmd is present inside a toolbar
+        'isContext':true  if the the cmd is present inside a right clic
+    },
+    'cmd2', .....   
+}
+
+## 5 - config and userOption
+Some time
