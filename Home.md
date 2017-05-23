@@ -2,9 +2,14 @@ Welcome to the Sketchup-Extension-Template wiki!
 
 # To create a new extension
 
+## 0 - clone the repo on local destop
 ## 1 - rename adebeo_extensionName.rb:
 	adebeo should be the coder name
 	extensionName should be the extension name
+
+        change inside this name of "extensionName" . this name is the name that you will see inside Sketchup in the extension manager.
+
+
 
 ## 2 - rename adebeo_extensionName folder
 
