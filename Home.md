@@ -49,4 +49,37 @@ That coulb be setup by user with a menu in options.js
 in the sketchup extension folder 
 users/name/appdata/roaming/sketchup/Sketchup release/sketchup/plugin/ loader.rb
 
-add inside
+## 6 add inside
+` SOURCE = File.join(ENV["HOME"], "Documents").freeze`
+
+`# Load platform neutral extensions.`
+`#  "#{SOURCE}/1 - RESSOURCE Sketchup Extension/Sketchup Extension Template",`
+`#   "#{SOURCE}/3 - CLIENT/3 - ez3d-roofplan_adebeo/EZ3D-Roofplan-Sketchup Extension",`
+`#   "#{SOURCE}/3 - CLIENT/3 - ez3d-roofplan_adebeo/EZ3D-Roofplan-Sketchup Extension"`
+`# "#{SOURCE}/3 - CLIENT/3 - Patch/Minilion",`
+`# "#{SOURCE}/3 - LOCABRI/Locabri/Locabri_Sketchup_extension",`
+`#   "#{SOURCE}/3 - CLIENT/3 - Entreprise/Extension V1",`
+`# "#{SOURCE}/3 - CLIENT/3 - ez3d-roofplan_adebeo/EZ3D-Roofplan-Sketchup Extension"`
+`#  `
+`paths = [`
+  `"#{SOURCE}/3 - CLIENT/3 - Entreprise/Sketchup Extension",`
+  `"#{SOURCE}/3 - CLIENT/3 - Entreprise/Extension V1",`
+  `"#{SOURCE}/3 - LOCABRI/Locabri/Locabri_Sketchup_extension",`
+  `"#{SOURCE}/3 - CLIENT/3 - ez3d-roofplan_adebeo/EZ3D-Roofplan-Sketchup Extension",`
+  `"#{SOURCE}/3 - Barillot HTC Extension"`
+`]`
+`#  ,`
+`#  ,  Sketchup scramble RBZ`
+`#,"#{SOURCE}/4 - try on api/"`
+`# Load all Ruby files in the external paths.`
+`paths.each { |path|`
+  `$LOAD_PATH << path`
+  `Dir.glob("#{path}/*.{rb,rbs}").each { |file|`
+    `begin`
+      `Sketchup.require(file)`
+    `rescue LoadError => error`
+      `p error`
+      `puts "\tfrom #{error.backtrace.join("\n\tfrom ")}"`
+    `end`
+  `}`
+`}`
