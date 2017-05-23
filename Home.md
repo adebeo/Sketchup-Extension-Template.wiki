@@ -49,15 +49,12 @@ That coulb be setup by user with a menu in options.js
 in the sketchup extension folder 
 users/name/appdata/roaming/sketchup/Sketchup release/sketchup/plugin/ loader.rb
 
-## 6 add inside
+or just add the new source inside paths array
+
 ` SOURCE = File.join(ENV["HOME"], "Documents").freeze`
 
 `paths = [`
-  `"#{SOURCE}/3 - CLIENT/3 - Entreprise/Sketchup Extension",`
-  `"#{SOURCE}/3 - CLIENT/3 - Entreprise/Extension V1",`
-  `"#{SOURCE}/3 - LOCABRI/Locabri/Locabri_Sketchup_extension",`
-  `"#{SOURCE}/3 - CLIENT/3 - ez3d-roofplan_adebeo/EZ3D-Roofplan-Sketchup Extension",`
-  `"#{SOURCE}/3 - Barillot HTC Extension"`
+  `"#{SOURCE}/3 - CLIENT/3 - Entreprise/Sketchup Extension"`
 `]`
 `#  ,`
 
